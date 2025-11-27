@@ -58,6 +58,11 @@ io.on("connection", (socket) => {
   socket.on("disconnect", () => {
     console.log(`User disconnected: ${socket.id}`);
   });
+
+  socket.on('refresh-permissions', function (data) {
+	console.log('refresh-permissions', data)
+    io.sockets.emit('refresh-permissions-' + data.id, data)
+  })
 });
 
 // Start the server
@@ -65,3 +70,7 @@ const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
+
+import { startTorque } from "./torque-server.js";
+
+startTorque("COM3");
